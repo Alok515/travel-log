@@ -5,7 +5,7 @@ export default defineEventHandler(async (event) => {
     headers: event.headers,
   });
   event.context.user = session?.user;
-  if (event.path.startsWith("/dashboard") && !event.path.includes("sign-out")) {
+  if (!event.path.includes("/") && !event.path.includes("sign-out")) {
     if (!session) {
       await sendRedirect(event, "/", 320);
     }

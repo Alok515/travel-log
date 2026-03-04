@@ -1,14 +1,9 @@
 <script setup lang="ts">
 import { useAuth } from "~~/stores/auth";
 
-const isClient = ref(false);
 const authStore = useAuth();
 
-const hasUser = computed(() => isClient.value && !authStore.isLoading && authStore.user);
-
-onMounted(() => {
-  isClient.value = true;
-});
+const hasUser = computed(() => !authStore.isLoading && !!authStore.user);
 </script>
 
 <template>
