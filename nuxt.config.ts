@@ -16,6 +16,7 @@ export default defineNuxtConfig({
     "nuxt-maplibre",
   ],
   css: ["./app/assets/css/main.css"],
+  ssr: true,
   eslint: {
     config: {
       standalone: false,

@@ -1,8 +1,13 @@
 <script setup lang="ts">
+import type { User } from "better-auth";
+
 import { useAuth } from "~~/stores/auth";
 
 const authStore = useAuth();
-await authStore.init();
+const headers = import.meta.server ? useRequestHeaders(["cookie"]) : undefined;
+const { data: session } = await useAsyncData("auth:session", () => $fetch<{ user?: User | null } | null>("/api/auth/session", { headers }));
+
+authStore.setUser(session.value?.user ?? null);
 </script>
 
 <template>

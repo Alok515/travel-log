@@ -12,9 +12,18 @@ export type SideBarItem = {
   mapPoint?: MapPoint | null;
 };
 
+export type TopSideBarItems = {
+  label: string;
+  icon: string;
+  id: string;
+  path?: string;
+  to?: RouteLocationRaw;
+};
+
 export const useSideBarStore = defineStore("sideBarItems", () => {
   const sideBarItems = ref<SideBarItem[]>([]);
+  const topSideBarItems = ref<TopSideBarItems[]>([]);
   const isLoading = ref(false);
 
-  return { sideBarItems, isLoading };
+  return { sideBarItems, isLoading, topSideBarItems };
 });

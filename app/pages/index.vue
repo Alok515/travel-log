@@ -16,7 +16,7 @@ const authStore = useAuth();
         </p>
         <AppAuthButton v-if="!authStore.user" />
         <NuxtLink
-          v-if="authStore.user"
+          v-else
           to="/dashboard"
           class="btn btn-primary"
         >

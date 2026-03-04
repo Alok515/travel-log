@@ -1,17 +1,33 @@
+import type { User } from "better-auth";
+
 import { createAuthClient } from "better-auth/vue";
 
 const authClient = createAuthClient();
 
 export const useAuth = defineStore("auth", () => {
-  const session = ref<Awaited<ReturnType<typeof authClient.useSession>> | null>(null);
+  const user = ref<User | null>(null);
+  const isLoading = ref(false);
 
-  async function init() {
-    const data = await authClient.useSession(useFetch);
-    session.value = data;
+  async function init(headers?: HeadersInit) {
+    isLoading.value = true;
+    try {
+      const data = await $fetch<{ user?: User | null } | null>("/api/auth/session", {
+        headers,
+      });
+      user.value = data?.user ?? null;
+    }
+    catch {
+      user.value = null;
+    }
+    finally {
+      isLoading.value = false;
+    }
   }
 
-  const isLoading = computed(() => session.value?.isPending);
-  const user = computed(() => session.value?.data?.user);
+  // better ssr
+  function setUser(value: User | null) {
+    user.value = value;
+  }
 
   async function signIn() {
     const { csrf } = useCsrf();
@@ -36,8 +52,9 @@ export const useAuth = defineStore("auth", () => {
         headers,
       },
     });
+    user.value = null;
     navigateTo("/");
   }
 
-  return { signIn, isLoading, user, signOut, init };
+  return { signIn, isLoading, user, signOut, init, setUser };
 });

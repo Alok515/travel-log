@@ -23,6 +23,40 @@ onMounted(() => {
     locationsStore.refresh();
   }
 });
+
+effect(() => {
+  if (route.name === "dashboard") {
+    sideBarStore.topSideBarItems = [{
+      label: "Locations",
+      icon: "tabler:map",
+      id: "locations-dashboard",
+      path: "/dashboard",
+    }, {
+      label: "Add Location",
+      icon: "tabler:circle-plus-filled",
+      id: "add-location-dashboard",
+      path: "/dashboard/add",
+    }];
+  }
+  else if (route.name === "dashboard-locations-slug") {
+    sideBarStore.topSideBarItems = [{
+      label: "Back to Locations",
+      icon: "tabler:chevron-left",
+      id: "back-to-locations",
+      path: "/dashboard",
+    }, {
+      label: "View Logs",
+      icon: "tabler:eye",
+      id: "view-logs",
+      path: "change-log",
+    }, {
+      label: "Add Location Log",
+      icon: "tabler:circle-plus-filled",
+      id: "add-location-log",
+      path: "add-log",
+    }];
+  }
+});
 </script>
 
 <template>
@@ -37,15 +71,11 @@ onMounted(() => {
       </div>
       <div class="flex flex-col gap-2">
         <SidebarButton
-          label="Locations"
-          icon="tabler:map"
-          path="/dashboard"
-          :show-label="isSideBarOpen"
-        />
-        <SidebarButton
-          label="Add Location"
-          icon="tabler:circle-plus-filled"
-          path="/dashboard/add"
+          v-for="item in sideBarStore.topSideBarItems"
+          :key="item.id"
+          :label="item.label"
+          :icon="item.icon"
+          :path="item.path"
           :show-label="isSideBarOpen"
         />
 
